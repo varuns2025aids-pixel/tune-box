@@ -64,10 +64,10 @@ const SAMPLE_LYRICS = {
 };
 
 const THEMES = {
-  aurora: { label: 'Aurora & Crimson', accent: '#00e599', soft: '#5efcc2', dark: '#0b261d' },
-  crimson: { label: 'Crimson', accent: '#dc143c', soft: '#ff5c7c', dark: '#2a0b13' },
-  emerald: { label: 'Emerald', accent: '#34d399', soft: '#6ee7b7', dark: '#142923' },
-  ocean: { label: 'Ocean', accent: '#38bdf8', soft: '#7dd3fc', dark: '#132536' }
+  aurora: { label: 'Aurora & Crimson', accent: '#00b87a', soft: '#00d68f', dark: '#dff9ef' },
+  crimson: { label: 'Crimson', accent: '#dc143c', soft: '#f43f5e', dark: '#fde8ed' },
+  emerald: { label: 'Emerald', accent: '#059669', soft: '#10b981', dark: '#dcfce7' },
+  ocean: { label: 'Ocean', accent: '#0284c7', soft: '#0ea5e9', dark: '#e0f2fe' }
 };
 
 async function api(path, opts = {}) {
@@ -116,7 +116,7 @@ function Aurora3DBackground({ playing, enabled }) {
       y: (Math.random() - 0.5) * 900,
       z: Math.random() * 900 + 50,
       r: Math.random() * 2.2 + 0.8,
-      color: i % 3 === 0 ? 'rgba(220, 20, 60,' : i % 3 === 1 ? 'rgba(0, 229, 153,' : 'rgba(94, 252, 194,'
+      color: i % 3 === 0 ? 'rgba(220, 20, 60,' : i % 3 === 1 ? 'rgba(0, 175, 115,' : 'rgba(13, 148, 104,'
     }));
 
     let t = 0;
@@ -126,30 +126,30 @@ function Aurora3DBackground({ playing, enabled }) {
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
 
-      ctx.fillStyle = 'rgba(5, 5, 7, 0.35)';
+      ctx.fillStyle = 'rgba(247, 246, 242, 0.42)';
       ctx.fillRect(0, 0, w, h);
 
       // Soft 3D aurora & crimson radial glows
       const gx1 = w * 0.25 + mouse.x * 60 + Math.sin(t * 0.6) * 40;
       const gy1 = h * 0.3 + mouse.y * 40 + Math.cos(t * 0.5) * 30;
       const g1 = ctx.createRadialGradient(gx1, gy1, 10, gx1, gy1, Math.max(w, h) * 0.45);
-      g1.addColorStop(0, isPlaying ? 'rgba(0, 229, 153, 0.14)' : 'rgba(0, 229, 153, 0.08)');
-      g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g1.addColorStop(0, isPlaying ? 'rgba(0, 196, 130, 0.20)' : 'rgba(0, 196, 130, 0.12)');
+      g1.addColorStop(1, 'rgba(247, 246, 242, 0)');
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, w, h);
 
       const gx2 = w * 0.78 - mouse.x * 60 + Math.cos(t * 0.5) * 40;
       const gy2 = h * 0.65 - mouse.y * 40 + Math.sin(t * 0.6) * 30;
       const g2 = ctx.createRadialGradient(gx2, gy2, 10, gx2, gy2, Math.max(w, h) * 0.42);
-      g2.addColorStop(0, isPlaying ? 'rgba(220, 20, 60, 0.16)' : 'rgba(220, 20, 60, 0.09)');
-      g2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      g2.addColorStop(0, isPlaying ? 'rgba(220, 20, 60, 0.18)' : 'rgba(220, 20, 60, 0.10)');
+      g2.addColorStop(1, 'rgba(247, 246, 242, 0)');
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, w, h);
 
       // 3D perspective wave ribbons
       const waves = [
-        { color: 'rgba(0, 229, 153, 0.22)', amp: isPlaying ? 52 : 24, freq: 0.0045, speed: 1.2, yOff: 0.52 },
-        { color: 'rgba(220, 20, 60, 0.20)', amp: isPlaying ? 44 : 20, freq: 0.0055, speed: -0.9, yOff: 0.60 }
+        { color: 'rgba(0, 184, 122, 0.32)', amp: isPlaying ? 52 : 24, freq: 0.0045, speed: 1.2, yOff: 0.52 },
+        { color: 'rgba(220, 20, 60, 0.26)', amp: isPlaying ? 44 : 20, freq: 0.0055, speed: -0.9, yOff: 0.60 }
       ];
       waves.forEach((wv) => {
         ctx.beginPath();
